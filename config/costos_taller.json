@@ -1,0 +1,15 @@
+{
+  "moneda": "MXN",
+  "filamento_kg": 380.0,
+  "electricidad_hora": 1.5,
+  "desgaste_hora": 3.5,
+  "argolla_unidad": 1.8,
+  "iman_unidad": 3.0,
+  "nfc_unidad": 7.5,
+  "mult_menudeo": 4.2,
+  "mult_docena": 3.0,
+  "mult_mayoreo": 2.2,
+  "minimo_menudeo": 55.0,
+  "minimo_docena": 38.0,
+  "minimo_mayoreo": 28.0
+}

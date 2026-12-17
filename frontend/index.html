@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESTUDIO 3D — FÁBRICA DE PRODUCCIÓN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'comic-yellow': '#FACC15',
+            'on-comic-yellow': '#111827',
+            'comic-ink': '#111827',
+            'comic-paper': '#FFFDF5',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning-container': '#FEF08A',
+            'on-warning-container': '#713F12',
+            'light-primary': '#0037B0',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1D4ED8',
+            'light-on-primary-container': '#CAD3FF',
+            'light-secondary': '#BA0035',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E21E49',
+            'light-on-secondary-container': '#FFFBFF',
+            'light-error': '#BA1A1A',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-surface': '#FFFDF5',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F1F3FF',
+            'light-surface-container': '#E9EDFF',
+            'light-surface-container-highest': '#DCE2F7',
+            'light-on-surface': '#141B2B',
+            'light-on-surface-variant': '#434655',
+            'light-outline': '#111827',
+          },
+          borderRadius: {
+            'none': '0px', 'sm': '4px', 'DEFAULT': '8px', 'md': '10px', 'lg': '12px', 'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '20px', 'gutter-xl': '24px',
+          },
+          fontFamily: {
+            'display': ['"Boogaloo"', 'sans-serif'],
+            'headline': ['"Boogaloo"', 'sans-serif'],
+            'title': ['"Truculenta"', 'sans-serif'],
+            'body': ['"Truculenta"', 'sans-serif'],
+            'label': ['"Boogaloo"', 'sans-serif'],
+            'mono': ['"Xanh Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['28px', { lineHeight: '32px', letterSpacing: '0.4px', fontWeight: '400' }],
+            'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '0.3px', fontWeight: '400' }],
+            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+            'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['18px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Truculenta:wght@500;700&family=Xanh+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <meta name="theme-color" content="#0037B0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ESTUDIO 3D">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/css/comic.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen relative">
+  <div class="fixed inset-0 comic-halftone opacity-5 pointer-events-none" aria-hidden="true"></div>
+
+  <!-- 1. BARRA SUPERIOR FIJA (HEADER) -->
+  <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary border-b-[4px] border-comic-ink px-gutter-xl py-3">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-comic-yellow text-on-comic-yellow border-[3px] border-comic-ink rounded flex items-center justify-center comic-btn-shadow shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">view_in_ar</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-lg tracking-wide leading-none text-light-on-primary">
+            ESTUDIO 3D — GENERADOR MULTICOLOR
+          </h1>
+          <p class="font-body text-body-sm text-light-on-primary-container leading-tight">
+            FÁBRICA DE PRODUCCIÓN · De imagen, texto o QR a .3MF listo para imprimir
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2" aria-label="Reglas técnicas del taller">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-comic-yellow text-on-comic-yellow border-[2px] border-comic-ink rounded-sm font-mono text-mono-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">palette</span>
+          <span>MÁX. 4 COLORES SIMULTÁNEOS (AMS)</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-light-surface-container-lowest text-light-on-surface border-[2px] border-comic-ink rounded-sm font-mono text-mono-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">precision_manufacturing</span>
+          <span>BOQUILLA: 0.4 MM</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-light-surface-container-lowest text-light-on-surface border-[2px] border-comic-ink rounded-sm font-mono text-mono-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_on</span>
+          <span>CAMA: 220 × 220 MM</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="btn-history" type="button" class="inline-flex items-center gap-1.5 bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg px-3.5 py-1.5 rounded border-[2px] border-comic-ink comic-btn-shadow hover:bg-light-surface-container active:translate-x-[1px] active:translate-y-[1px]">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+          <span>Historial de Pedidos</span>
+        </button>
+        <span id="role-badge" hidden class="px-2.5 py-1 bg-light-secondary text-light-on-secondary border-[2px] border-comic-ink rounded-sm font-mono text-mono-sm uppercase">ADMIN</span>
+        <button id="btn-costs" type="button" class="inline-flex items-center gap-1.5 bg-comic-yellow text-on-comic-yellow font-label text-label-lg px-3.5 py-1.5 rounded border-[2px] border-comic-ink comic-btn-shadow hover:bg-warning-container active:translate-x-[1px] active:translate-y-[1px]">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>Configurar Costos</span>
+        </button>
+        <button id="btn-logout" hidden type="button" title="Cerrar sesión" class="inline-flex items-center gap-1 bg-light-secondary text-light-on-secondary font-label text-label-lg px-3 py-1.5 rounded border-[2px] border-comic-ink comic-btn-shadow hover:bg-light-secondary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span class="hidden sm:inline">Salir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="relative z-10 max-w-[1440px] mx-auto px-gutter-xl py-gutter-lg">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- 2. COLUMNA IZQUIERDA (7/12) — 4 VIÑETAS -->
+      <div class="lg:col-span-7 bg-light-surface-container-lowest border-[4px] border-comic-ink rounded-lg comic-panel-shadow p-4 sm:p-5 flex flex-col gap-6">
+        <div class="flex items-center justify-between border-b-[3px] border-comic-ink pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 bg-light-secondary text-light-on-secondary border-[2px] border-comic-ink rounded-sm font-label text-label-lg uppercase">
+              EDICIÓN PMV
+            </span>
+            <span class="font-headline text-headline-md uppercase text-light-on-surface">
+              GUÍA DE PRODUCCIÓN EN 4 VIÑETAS
+            </span>
+          </div>
+          <span id="server-status-pill" class="inline-flex items-center gap-1 px-2 py-0.5 bg-success-container text-on-success-container border-[2px] border-comic-ink rounded-sm font-mono text-mono-sm">
+            ● MOTOR 3D LISTO
+          </span>
+        </div>
+
+        <!-- VIÑETA 1: PRODUCTO -->
+        <section aria-labelledby="step1-title" class="relative bg-light-surface border-[3px] border-comic-ink rounded comic-card-shadow p-4 pt-6">
+          <span class="absolute -top-4 left-3 inline-flex items-center px-3 py-0.5 bg-comic-yellow text-on-comic-yellow border-[3px] border-comic-ink comic-btn-shadow rounded-sm font-label text-label-lg uppercase">
+            ¡PASO 1!
+          </span>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 id="step1-title" class="font-headline text-headline-md text-light-on-surface uppercase tracking-wide">
+              ¿QUÉ PRODUCTO PIDIÓ EL CLIENTE?
+            </h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Elige una viñeta de producto</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="product-grid">
+            <button type="button" data-product="llavero" aria-pressed="true" class="product-card group relative text-left bg-light-primary text-light-on-primary border-[3px] border-comic-ink rounded comic-card-shadow overflow-hidden flex flex-col active:translate-x-[2px] active:translate-y-[2px]">
+              <div class="relative h-24 w-full benday-yellow border-b-[3px] border-comic-ink flex items-center justify-center p-2">
+                <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 bg-light-secondary text-light-on-secondary border-[2px] border-comic-ink rounded-sm font-body text-label-sm uppercase leading-none">PMV LISTO</span>
+                <svg class="w-16 h-16 drop-shadow-[2px_2px_0px_#111827]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="14" r="7" stroke="#111827" stroke-width="3" fill="#FFFFFF"/>
+                  <rect x="16" y="21" width="32" height="32" rx="6" fill="#1D4ED8" stroke="#111827" stroke-width="3"/>
+                  <path d="M24 37 L30 43 L42 30" stroke="#FACC15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="p-2.5 flex-1 flex flex-col justify-between">
+                <div class="font-headline text-headline-md leading-tight">1. Llavero</div>
+                <div class="card-subtitle font-body text-body-sm text-light-on-primary-container">Aro + 1 o 2 caras</div>
+              </div>
+            </button>
+
+            <button type="button" data-product="tarjeta" aria-pressed="false" class="product-card group relative text-left bg-light-surface-container-lowest text-light-on-surface border-[3px] border-comic-ink rounded comic-card-shadow overflow-hidden flex flex-col hover:bg-light-surface-container active:translate-x-[2px] active:translate-y-[2px]">
+              <div class="relative h-24 w-full benday-blue border-b-[3px] border-comic-ink flex items-center justify-center p-2">
+                <svg class="w-16 h-16 drop-shadow-[2px_2px_0px_#111827]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="8" y="16" width="48" height="32" rx="5" fill="#FFFFFF" stroke="#111827" stroke-width="3"/>
+                  <rect x="14" y="24" width="14" height="14" fill="#111827"/>
+                  <rect x="17" y="27" width="8" height="8" fill="#FACC15"/>
+                  <path d="M35 26 H50 M35 33 H47 M35 40 H43" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="p-2.5 flex-1 flex flex-col justify-between">
+                <div class="font-headline text-headline-md leading-tight">2. Tarjeta</div>
+                <div class="card-subtitle font-body text-body-sm text-light-on-surface-variant">ISO / QR / NFC</div>
+              </div>
+            </button>
+
+            <button type="button" data-product="iman" aria-pressed="false" class="product-card group relative text-left bg-light-surface-container-lowest text-light-on-surface border-[3px] border-comic-ink rounded comic-card-shadow overflow-hidden flex flex-col hover:bg-light-surface-container active:translate-x-[2px] active:translate-y-[2px]">
+              <div class="relative h-24 w-full benday-red border-b-[3px] border-comic-ink flex items-center justify-center p-2">
+                <svg class="w-16 h-16 drop-shadow-[2px_2px_0px_#111827]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M18 18 V36 C18 44 24 50 32 50 C40 50 46 44 46 36 V18 H37 V36 C37 39 35 41 32 41 C29 41 27 39 27 36 V18 Z" fill="#E11D48" stroke="#111827" stroke-width="3"/>
+                  <rect x="18" y="14" width="9" height="8" fill="#FFFFFF" stroke="#111827" stroke-width="2.5"/>
+                  <rect x="37" y="14" width="9" height="8" fill="#FFFFFF" stroke="#111827" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <div class="p-2.5 flex-1 flex flex-col justify-between">
+                <div class="font-headline text-headline-md leading-tight">3. Imanes</div>
+                <div class="card-subtitle font-body text-body-sm text-light-on-surface-variant">Cavidad neodimio</div>
+              </div>
+            </button>
+
+            <button type="button" data-product="personalizado" aria-pressed="false" class="product-card group relative text-left bg-light-surface-container-lowest text-light-on-surface border-[3px] border-comic-ink rounded comic-card-shadow overflow-hidden flex flex-col hover:bg-light-surface-container active:translate-x-[2px] active:translate-y-[2px]">
+              <div class="relative h-24 w-full benday-yellow border-b-[3px] border-comic-ink flex items-center justify-center p-2">
+                <svg class="w-16 h-16 drop-shadow-[2px_2px_0px_#111827]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <polygon points="32,8 39,23 55,25 43,36 46,52 32,44 18,52 21,36 9,25 25,23" fill="#FACC15" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+                  <circle cx="32" cy="31" r="6" fill="#1D4ED8" stroke="#111827" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <div class="p-2.5 flex-1 flex flex-col justify-between">
+                <div class="font-headline text-headline-md leading-tight">4. Personalizado</div>
+                <div class="card-subtitle font-body text-body-sm text-light-on-surface-variant">Forma a medida</div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- VIÑETA 2: FORMA -->
+        <section aria-labelledby="step2-title" class="relative bg-light-surface border-[3px] border-comic-ink rounded comic-card-shadow p-4 pt-6">
+          <span class="absolute -top-4 left-3 inline-flex items-center px-3 py-0.5 bg-comic-yellow text-on-comic-yellow border-[3px] border-comic-ink comic-btn-shadow rounded-sm font-label text-label-lg uppercase">
+            ¡PASO 2!
+          </span>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 id="step2-title" class="font-headline text-headline-md text-light-on-surface uppercase tracking-wide">
+              ELIGE LA FORMA DEL LLAVERO
+            </h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Cada opción es una viñeta de corte</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="shape-grid">
+            <button type="button" data-shape="silueta_logo" aria-pressed="true" class="shape-card text-left bg-light-primary text-light-on-primary border-[3px] border-comic-ink rounded comic-card-shadow overflow-hidden flex flex-col">
+              <div class="h-20 w-full benday-yellow border-b-[3px] border-comic-ink flex items-center justify-center p-2">
+                <svg class="w-14 h-14 drop-shadow-[2px_2px_0px_#111827]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M18 16 C28 10 42 12 48 22 C54 32 48 48 34 50 C20 52 10 40 14 26 Z" fill="#FFFFFF" stroke="#111827" stroke-width="3" stroke-dasharray="4 3"/>
+                  <text x="32" y="36" text-anchor="middle" fill="#1D4ED8" font-family="Boogaloo, sans-serif" font-size="14">LOGO</text>
+                </svg>
+              </div>
+              <div class="p-2.5">
+                <div class="shape-title font-title text-title-md leading-tight">1. Silueta de logo / nombre</div>
+                <div class="card-subtitle font-body text-body-sm text-light-on-primary-container">Troquelado tipo sticker</div>
+              </div>
+            </button>
+
+            <button type="button" data-shape="rectangulo" aria-pressed="false" class="shape-card text-left bg-light-surface-container-lowest text-light-on-surface border-[3px] border-comic-ink rounded comic-card-shadow overflow-hidden flex flex-col hover:bg-light-surface-container">
+              <div class="h-20 w-full benday-blue border-b-[3px] border-comic-ink flex items-center justify-center p-2">
+                <svg class="w-14 h-14 drop-shadow-[2px_2px_0px_#111827]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="10" y="18" width="44" height="28" rx="7" fill="#1D4ED8" stroke="#111827" stroke-width="3"/>
+                  <rect x="15" y="23" width="34" height="18" rx="4" stroke="#FACC15" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <div class="p-2.5">
+                <div class="shape-title font-title text-title-md leading-tight">2. Rectángulo</div>
+                <div class="card-subtitle font-body text-body-sm text-light-on-surface-variant">Esquinas redondeadas</div>
+              </div>
+            </button>
+
+            <button type="button" data-shape="circulo" aria-pressed="false" class="shape-card text-left bg-light-surface-container-lowest text-light-on-surface border-[3px] border-comic-ink rounded comic-card-shadow overflow-hidden flex flex-col hover:bg-light-surface-container">
+              <div class="h-20 w-full benday-blue border-b-[3px] border-comic-ink flex items-center justify-center p-2">
+                <svg class="w-14 h-14 drop-shadow-[2px_2px_0px_#111827]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="20" fill="#FFFFFF" stroke="#111827" stroke-width="3"/>
+                  <circle cx="32" cy="32" r="13" stroke="#E11D48" stroke-width="3"/>
+                </svg>
+              </div>
+              <div class="p-2.5">
+                <div class="shape-title font-title text-title-md leading-tight">3. Círculo</div>
+                <div class="card-subtitle font-body text-body-sm text-light-on-surface-variant">Medallón clásico</div>
+              </div>
+            </button>
+
+            <button type="button" data-shape="personalizado" aria-pressed="false" class="shape-card text-left bg-light-surface-container-lowest text-light-on-surface border-[3px] border-comic-ink rounded comic-card-shadow overflow-hidden flex flex-col hover:bg-light-surface-container">
+              <div class="h-20 w-full benday-red border-b-[3px] border-comic-ink flex items-center justify-center p-2">
+                <svg class="w-14 h-14 drop-shadow-[2px_2px_0px_#111827]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M32 10 L50 18 V33 C50 44 32 54 32 54 C32 54 14 44 14 33 V18 Z" fill="#FACC15" stroke="#111827" stroke-width="3"/>
+                  <text x="32" y="38" text-anchor="middle" fill="#111827" font-family="Boogaloo, sans-serif" font-size="20">?</text>
+                </svg>
+              </div>
+              <div class="p-2.5">
+                <div class="shape-title font-title text-title-md leading-tight">4. Personalizado</div>
+                <div class="card-subtitle font-body text-body-sm text-light-on-surface-variant">Escudo, hueso, estrella...</div>
+              </div>
+            </button>
+          </div>
+
+          <div id="custom-shape-drawer" hidden class="mt-4 p-4 bg-light-surface-container border-[2px] border-comic-ink rounded flex flex-col gap-3">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+              <label class="flex-1 flex flex-col gap-1">
+                <span class="font-body text-label-sm uppercase text-light-on-surface">
+                  Describe la forma (escudo, corazón, hueso mascota, estrella, hexágono, nube, gota, diamante, portavasos)
+                </span>
+                <input id="input-custom-shape" type="text" placeholder="Ej. escudo medieval" class="w-full bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-3 py-2 rounded border-[2px] border-comic-ink">
+              </label>
+              <input id="file-mold" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <button type="button" id="btn-upload-mold" class="inline-flex items-center justify-center gap-1.5 bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg px-4 py-2 rounded border-[2px] border-comic-ink comic-btn-shadow hover:bg-comic-yellow shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                <span id="mold-btn-label">Subir molde/silueta</span>
+              </button>
+            </div>
+            <div id="custom-hardware-panel" hidden class="flex flex-wrap items-center gap-2 pt-2 border-t border-comic-ink/30">
+              <span class="font-body text-label-sm uppercase text-light-on-surface">Accesorio opcional:</span>
+              <select id="select-custom-hardware" class="bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm font-bold px-3 py-1.5 rounded border-[2px] border-comic-ink">
+                <option value="ninguno">Sin accesorio (Portavasos / Placa)</option>
+                <option value="argolla_llavero">Argolla de llavero</option>
+                <option value="iman_neodimio">Imán de neodimio atrás</option>
+                <option value="agujero_colgar">Agujero superior para colgar</option>
+                <option value="bolsillo_nfc">Bolsillo para chip NFC</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIÑETA 3: CONTENIDO Y CARAS -->
+        <section aria-labelledby="step3-title" class="relative bg-light-surface-container-lowest border-[3px] border-comic-ink rounded-lg comic-panel-shadow p-5 pt-7">
+          <span class="absolute -top-4 left-4 inline-flex items-center px-3 py-0.5 bg-comic-yellow text-on-comic-yellow border-[3px] border-comic-ink comic-btn-shadow rounded-sm font-label text-label-lg uppercase">
+            ¡PASO 3!
+          </span>
+          <h2 id="step3-title" class="font-headline text-headline-md text-light-on-surface uppercase tracking-wide mb-4">
+            CONTENIDO Y CARAS (1 LADO O 2 LADOS)
+          </h2>
+
+          <!-- Bloque CARA 1 -->
+          <div class="bg-light-surface-container-low border-[2px] border-comic-ink rounded p-4 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-headline text-headline-md text-light-primary uppercase">CARA 1 (FRONTAL)</h3>
+              <div role="tablist" aria-label="Modo de contenido frontal" class="inline-flex flex-wrap gap-1.5 bg-light-surface-container-lowest p-1 rounded border-[2px] border-comic-ink">
+                <button role="tab" type="button" data-face1-tab="imagen" aria-selected="true" class="face1-tab px-3 py-1 rounded-sm font-label text-label-lg bg-comic-yellow text-on-comic-yellow border-[2px] border-comic-ink">Imagen / Logo</button>
+                <button role="tab" type="button" data-face1-tab="solo_texto" aria-selected="false" class="face1-tab px-3 py-1 rounded-sm font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">Solo Texto / Nombre</button>
+                <button role="tab" type="button" data-face1-tab="imagen_y_texto" aria-selected="false" class="face1-tab px-3 py-1 rounded-sm font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">Imagen + Texto</button>
+              </div>
+            </div>
+
+            <!-- Dropzone Cara 1 -->
+            <input id="file-face1" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <div id="face1-dropzone" class="mb-3 border-[2px] border-dashed border-comic-ink bg-light-surface-container-lowest rounded p-3.5 flex flex-wrap items-center justify-between gap-3 transition-colors">
+              <div class="flex items-center gap-3">
+                <div id="face1-thumb-box" class="w-12 h-12 rounded bg-light-surface-container border-[2px] border-comic-ink flex items-center justify-center overflow-hidden shrink-0">
+                  <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">add_photo_alternate</span>
+                </div>
+                <div>
+                  <div id="face1-filename" class="font-title text-title-md text-light-on-surface leading-tight">
+                    Arrastra o sube tu PNG / JPG aquí
+                  </div>
+                  <div class="font-body text-body-sm text-success font-bold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_fix_high</span>
+                    Recorte inteligente de fondo automático
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-load-demo-azteca" class="px-2.5 py-1.5 bg-warning-container text-on-warning-container border-[2px] border-comic-ink rounded font-body text-label-sm uppercase hover:bg-comic-yellow">
+                  Usar ejemplo Ehecachichtli
+                </button>
+                <button type="button" id="btn-choose-face1" class="px-3 py-1.5 bg-light-surface-container text-light-on-surface border-[2px] border-comic-ink rounded font-label text-label-lg hover:bg-comic-yellow">
+                  Elegir archivo
+                </button>
+              </div>
+            </div>
+
+            <!-- Textos Cara 1 -->
+            <div id="face1-text-fields" hidden class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm uppercase text-light-on-surface">Texto línea 1 (ej. SOFÍA)</span>
+                <input id="input-front-line1" type="text" value="SOFÍA" placeholder="Ej. SOFÍA" class="w-full bg-light-surface-container-lowest text-light-on-surface font-body text-body-md font-bold px-3 py-2 rounded border-[2px] border-comic-ink">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm uppercase text-light-on-surface">Texto línea 2 opcional</span>
+                <input id="input-front-line2" type="text" value="" placeholder="Ej. GENERACIÓN 2026" class="w-full bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-3 py-2 rounded border-[2px] border-comic-ink">
+              </label>
+            </div>
+          </div>
+
+          <!-- Toggle 1 Lado vs 2 Lados -->
+          <div id="sides-toggle-group" class="grid grid-cols-2 gap-3 mb-4" role="group" aria-label="Cantidad de caras">
+            <button type="button" id="btn-1-side" aria-pressed="false" class="side-toggle flex items-center justify-center gap-2 py-3 px-4 rounded border-[3px] border-comic-ink comic-btn-shadow bg-light-surface-container-lowest text-light-on-surface font-headline text-headline-md uppercase hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">layers</span>
+              <span>1 SOLO LADO</span>
+            </button>
+            <button type="button" id="btn-2-sides" aria-pressed="true" class="side-toggle flex items-center justify-center gap-2 py-3 px-4 rounded border-[3px] border-comic-ink comic-btn-shadow bg-light-secondary text-light-on-secondary font-headline text-headline-md uppercase">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">flip</span>
+              <span>2 LADOS (DOBLE CARA)</span>
+            </button>
+          </div>
+
+          <!-- Bloque CARA 2 -->
+          <div id="face2-block" class="bg-light-surface-container border-[2px] border-comic-ink rounded p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-headline text-headline-md text-light-secondary uppercase">CARA 2 (TRASERA)</h3>
+              <span class="font-body text-label-sm uppercase px-2 py-0.5 bg-light-surface-container-lowest border-[2px] border-comic-ink rounded-sm">4 Modos Traseros</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+              <button type="button" data-back-mode="imagen" aria-pressed="false" class="back-mode-btn px-2.5 py-2 rounded border-[2px] border-comic-ink bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm font-bold text-left hover:bg-comic-yellow">1. Segunda Imagen</button>
+              <button type="button" data-back-mode="codigo_qr" aria-pressed="false" class="back-mode-btn px-2.5 py-2 rounded border-[2px] border-comic-ink bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm font-bold text-left hover:bg-comic-yellow">2. Código QR Escaneable</button>
+              <button type="button" data-back-mode="texto" aria-pressed="false" class="back-mode-btn px-2.5 py-2 rounded border-[2px] border-comic-ink bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm font-bold text-left hover:bg-comic-yellow">3. Texto Trasero</button>
+              <button type="button" data-back-mode="qr_y_texto" aria-pressed="true" class="back-mode-btn px-2.5 py-2 rounded border-[2px] border-comic-ink bg-comic-yellow text-on-comic-yellow font-body text-body-sm font-bold text-left">4. QR + Etiqueta</button>
+            </div>
+
+            <!-- Modo Imagen 2 -->
+            <div id="back-img2-panel" hidden class="mb-4">
+              <input id="file-face2" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <div id="face2-dropzone" class="border-[2px] border-dashed border-comic-ink bg-light-surface-container-lowest rounded p-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div id="face2-thumb-box" class="w-11 h-11 rounded bg-light-surface-container border-[2px] border-comic-ink flex items-center justify-center overflow-hidden shrink-0">
+                    <span class="material-symbols-outlined text-[22px] text-light-secondary" aria-hidden="true">image</span>
+                  </div>
+                  <div id="face2-filename" class="font-title text-title-md text-light-on-surface">Sube la segunda imagen (se espejará sola)</div>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" id="btn-load-demo-cohete" class="px-2.5 py-1 bg-warning-container text-on-warning-container border-[2px] border-comic-ink rounded font-body text-label-sm uppercase hover:bg-comic-yellow">Ejemplo Cohete</button>
+                  <button type="button" id="btn-choose-face2" class="px-3 py-1 bg-light-surface-container text-light-on-surface border-[2px] border-comic-ink rounded font-label text-label-lg hover:bg-comic-yellow">Elegir</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modo QR / QR + Etiqueta -->
+            <div id="back-qr-panel" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              <label class="sm:col-span-2 flex flex-col gap-1" id="back-url-wrap">
+                <span class="font-body text-label-sm uppercase text-light-on-surface">URL / WhatsApp / WiFi para QR</span>
+                <input id="input-back-url" type="text" value="https://wa.me/525512345678" placeholder="https://wa.me/..." class="w-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md px-3 py-2 rounded border-[2px] border-comic-ink">
+              </label>
+              <label class="flex flex-col gap-1" id="back-label-wrap">
+                <span class="font-body text-label-sm uppercase text-light-on-surface">Etiqueta bajo QR</span>
+                <input id="input-back-label" type="text" value="WHATSAPP" placeholder="ESCANÉAME" class="w-full bg-light-surface-container-lowest text-light-on-surface font-body text-body-md font-bold px-3 py-2 rounded border-[2px] border-comic-ink">
+              </label>
+            </div>
+
+            <!-- Modo Texto Trasero -->
+            <div id="back-text-panel" hidden class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm uppercase text-light-on-surface">Texto trasero línea 1 (ej. Teléfono / Placa)</span>
+                <input id="input-back-text1" type="text" value="55-1234-5678" placeholder="Ej. 55-1234-5678" class="w-full bg-light-surface-container-lowest text-light-on-surface font-body text-body-md font-bold px-3 py-2 rounded border-[2px] border-comic-ink">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm uppercase text-light-on-surface">Texto trasero línea 2 (opcional)</span>
+                <input id="input-back-text2" type="text" value="LLAMA A MI DUEÑO" placeholder="Ej. HAB. 204" class="w-full bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-3 py-2 rounded border-[2px] border-comic-ink">
+              </label>
+            </div>
+
+            <div class="relative speech-bubble bg-warning-container text-on-warning-container border-[2px] border-comic-ink rounded px-4 py-2.5 flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">flip_camera_android</span>
+              <p class="font-body text-body-sm font-bold">
+                Auto-Espejado Activo: la cara trasera se voltea sola para leerse y escanearse al derecho al despegar de la cama.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIÑETA 4: MEDIDAS, HERRAJES Y MODO DE IMPRESIÓN -->
+        <section aria-labelledby="step4-title" class="relative bg-light-surface-container-lowest border-[3px] border-comic-ink rounded-lg comic-panel-shadow p-5 pt-7">
+          <span class="absolute -top-4 left-4 inline-flex items-center px-3 py-0.5 bg-comic-yellow text-on-comic-yellow border-[3px] border-comic-ink comic-btn-shadow rounded-sm font-label text-label-lg uppercase">
+            ¡PASO 4!
+          </span>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 id="step4-title" class="font-headline text-headline-md text-light-on-surface uppercase tracking-wide">
+              MEDIDAS, HERRAJES Y MODO DE IMPRESIÓN
+            </h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Tolerancias reales boquilla 0.4 mm</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+            <label class="flex flex-col gap-1">
+              <span id="label-length" class="font-body text-label-sm uppercase text-light-on-surface">Tamaño máx. (mm)</span>
+              <input id="input-length" type="number" value="65" min="25" max="200" class="w-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums px-3 py-2 rounded border-[2px] border-comic-ink">
+            </label>
+            <label id="width-field-wrap" hidden class="flex flex-col gap-1">
+              <span class="font-body text-label-sm uppercase text-light-on-surface">Ancho (mm)</span>
+              <input id="input-width" type="number" value="40" min="20" max="200" class="w-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums px-3 py-2 rounded border-[2px] border-comic-ink">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-sm uppercase text-light-on-surface">Grosor total (mm)</span>
+              <input id="input-thickness" type="number" step="0.2" value="3.6" min="2.0" max="8.0" class="w-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums px-3 py-2 rounded border-[2px] border-comic-ink">
+            </label>
+          </div>
+
+          <!-- Panel de Perforación de Aro (solo Llaveros / Personalizado con argolla) -->
+          <div id="hole-panel" class="mb-5">
+            <div class="font-body text-label-sm uppercase text-light-on-surface mb-2">Estilo de perforación del aro (Ø 4.6 mm)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <button type="button" data-hole="orejeta_arriba" aria-pressed="true" class="hole-btn rounded border-[2px] border-comic-ink bg-light-primary text-light-on-primary overflow-hidden flex flex-col text-center comic-btn-shadow">
+                <div class="w-full py-2 benday-yellow border-b-[2px] border-comic-ink flex justify-center">
+                  <svg class="w-8 h-8 text-comic-ink" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="6" r="3" stroke="currentColor" stroke-width="2.5" fill="#FFF"/><rect x="6" y="10" width="20" height="16" rx="3" stroke="currentColor" stroke-width="2.5" fill="#1D4ED8"/></svg>
+                </div>
+                <span class="p-1.5 font-body text-label-sm leading-tight">Orejeta arriba</span>
+              </button>
+              <button type="button" data-hole="orejeta_izquierda" aria-pressed="false" class="hole-btn rounded border-[2px] border-comic-ink bg-light-surface-container-lowest text-light-on-surface overflow-hidden flex flex-col text-center comic-btn-shadow hover:bg-light-surface-container">
+                <div class="w-full py-2 benday-blue border-b-[2px] border-comic-ink flex justify-center">
+                  <svg class="w-8 h-8 text-comic-ink" viewBox="0 0 32 32" fill="none"><circle cx="5" cy="16" r="3" stroke="currentColor" stroke-width="2.5" fill="#FFF"/><rect x="9" y="8" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2.5" fill="#FFF"/></svg>
+                </div>
+                <span class="p-1.5 font-body text-label-sm leading-tight">Orejeta izquierda</span>
+              </button>
+              <button type="button" data-hole="agujero_interno_arriba" aria-pressed="false" class="hole-btn rounded border-[2px] border-comic-ink bg-light-surface-container-lowest text-light-on-surface overflow-hidden flex flex-col text-center comic-btn-shadow hover:bg-light-surface-container">
+                <div class="w-full py-2 benday-blue border-b-[2px] border-comic-ink flex justify-center">
+                  <svg class="w-8 h-8 text-comic-ink" viewBox="0 0 32 32" fill="none"><rect x="6" y="6" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.5" fill="#FFF"/><circle cx="16" cy="11" r="2.5" fill="currentColor"/></svg>
+                </div>
+                <span class="p-1.5 font-body text-label-sm leading-tight">Agujero interno arriba</span>
+              </button>
+              <button type="button" data-hole="agujero_interno_izquierda" aria-pressed="false" class="hole-btn rounded border-[2px] border-comic-ink bg-light-surface-container-lowest text-light-on-surface overflow-hidden flex flex-col text-center comic-btn-shadow hover:bg-light-surface-container">
+                <div class="w-full py-2 benday-blue border-b-[2px] border-comic-ink flex justify-center">
+                  <svg class="w-8 h-8 text-comic-ink" viewBox="0 0 32 32" fill="none"><rect x="6" y="6" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.5" fill="#FFF"/><circle cx="11" cy="16" r="2.5" fill="currentColor"/></svg>
+                </div>
+                <span class="p-1.5 font-body text-label-sm leading-tight">Agujero interno izq.</span>
+              </button>
+              <button type="button" data-hole="agujero_esquina_sup_izq" aria-pressed="false" class="hole-btn rounded border-[2px] border-comic-ink bg-light-surface-container-lowest text-light-on-surface overflow-hidden flex flex-col text-center comic-btn-shadow hover:bg-light-surface-container">
+                <div class="w-full py-2 benday-blue border-b-[2px] border-comic-ink flex justify-center">
+                  <svg class="w-8 h-8 text-comic-ink" viewBox="0 0 32 32" fill="none"><rect x="6" y="6" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.5" fill="#FFF"/><circle cx="11" cy="11" r="2.5" fill="currentColor"/></svg>
+                </div>
+                <span class="p-1.5 font-body text-label-sm leading-tight">Agujero en esquina</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel de Imán de Neodimio (solo Imanes / Personalizado con imán) -->
+          <div id="magnet-panel" hidden class="mb-5 p-3.5 bg-light-surface-container-low border-[2px] border-comic-ink rounded">
+            <div class="font-body text-label-sm uppercase text-light-secondary mb-2">Alojamiento calibrado de Imán de Neodimio</div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm uppercase">Medida de disco</span>
+                <select id="select-neodimio" class="bg-light-surface-container-lowest font-mono text-mono-md px-3 py-1.5 rounded border-[2px] border-comic-ink">
+                  <option value="6x2">Ø6 × 2 mm</option>
+                  <option value="8x2" selected>Ø8 × 2 mm (Estándar)</option>
+                  <option value="8x3">Ø8 × 3 mm</option>
+                  <option value="10x2">Ø10 × 2 mm (Fuerte)</option>
+                  <option value="10x3">Ø10 × 3 mm</option>
+                  <option value="12x2">Ø12 × 2 mm</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm uppercase">Cantidad de imanes</span>
+                <select id="select-magnet-qty" class="bg-light-surface-container-lowest font-mono text-mono-md px-3 py-1.5 rounded border-[2px] border-comic-ink">
+                  <option value="1" selected>1 imán centrado</option>
+                  <option value="2">2 imanes (piezas anchas)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Panel Chip NFC -->
+          <div id="nfc-panel" class="mb-5">
+            <div class="font-body text-label-sm uppercase text-light-on-surface mb-2">Chip NFC NTAG215 (Ø25 mm)</div>
+            <div class="grid grid-cols-3 gap-2 mb-2.5">
+              <button type="button" data-nfc="ninguno" aria-pressed="false" class="nfc-btn py-2 px-3 rounded border-[2px] border-comic-ink bg-light-surface-container-low text-light-on-surface font-body text-body-sm font-bold hover:bg-light-surface-container">Sin NFC</button>
+              <button type="button" data-nfc="bolsillo_trasero" aria-pressed="false" class="nfc-btn py-2 px-3 rounded border-[2px] border-comic-ink bg-light-surface-container-low text-light-on-surface font-body text-body-sm font-bold hover:bg-light-surface-container">Bolsillo trasero</button>
+              <button type="button" data-nfc="embutido_interno" aria-pressed="true" class="nfc-btn py-2 px-3 rounded border-[2px] border-comic-ink bg-light-primary text-light-on-primary font-body text-body-sm font-bold">Embutido invisible en núcleo</button>
+            </div>
+            <div id="nfc-pause-alert" role="status" class="flex items-center gap-2 px-3 py-2 bg-warning-container text-on-warning-container border-[2px] border-comic-ink rounded font-body text-body-sm font-bold">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">pause_circle</span>
+              <span>PAUSA AUTOMÁTICA EN Z = 2.0 MM (CAPA 10) para insertar sticker NFC Ø25 mm</span>
+            </div>
+          </div>
+
+          <!-- Orientación de impresión -->
+          <div class="mb-5">
+            <div class="font-body text-label-sm uppercase text-light-on-surface mb-2">Orientación de impresión</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" data-orient="boca_abajo" aria-pressed="false" class="orient-btn text-left rounded border-[3px] border-comic-ink comic-btn-shadow bg-light-surface-container-lowest text-light-on-surface overflow-hidden flex flex-col hover:bg-light-surface-container">
+                <div class="w-full px-3 py-2 benday-yellow border-b-[2px] border-comic-ink flex items-center justify-between">
+                  <span class="px-2 py-0.5 bg-light-surface-container-lowest text-light-on-surface border-[2px] border-comic-ink rounded-sm font-label text-label-lg uppercase">ACABADO LISO PEI</span>
+                  <svg class="w-12 h-6" viewBox="0 0 48 24" fill="none"><line x1="2" y1="20" x2="46" y2="20" stroke="#111827" stroke-width="2.5"/><rect x="10" y="10" width="28" height="9" rx="1.5" fill="#1D4ED8" stroke="#111827" stroke-width="2"/></svg>
+                </div>
+                <div class="p-3">
+                  <div class="font-title text-title-md">Boca Abajo (Acabado Liso PEI)</div>
+                  <div class="card-subtitle font-body text-body-sm text-light-on-surface-variant">Frente liso contra cama, espejado automático.</div>
+                </div>
+              </button>
+              <button type="button" data-orient="normal" aria-pressed="true" class="orient-btn text-left rounded border-[3px] border-comic-ink comic-btn-shadow bg-light-primary text-light-on-primary overflow-hidden flex flex-col">
+                <div class="w-full px-3 py-2 benday-blue border-b-[2px] border-comic-ink flex items-center justify-between">
+                  <span class="px-2 py-0.5 bg-light-surface-container-lowest text-light-on-surface border-[2px] border-comic-ink rounded-sm font-label text-label-lg uppercase">RELIEVE +0.6 MM</span>
+                  <svg class="w-12 h-6" viewBox="0 0 48 24" fill="none"><line x1="2" y1="20" x2="46" y2="20" stroke="#111827" stroke-width="2.5"/><rect x="10" y="12" width="28" height="7" rx="1" fill="#FFF" stroke="#111827" stroke-width="2"/><rect x="15" y="7" width="18" height="5" rx="1" fill="#E11D48" stroke="#111827" stroke-width="2"/></svg>
+                </div>
+                <div class="p-3">
+                  <div class="font-title text-title-md">Normal (Relieve Arriba)</div>
+                  <div class="card-subtitle font-body text-body-sm text-light-on-primary-container">Frente con relieve +0.6 mm y cara trasera al ras sin soportes.</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Lote en serie y CSV -->
+          <div class="pt-3 border-t-[2px] border-comic-ink flex flex-wrap items-end justify-between gap-3">
+            <label class="flex flex-col gap-1 w-36">
+              <span class="font-body text-label-sm uppercase text-light-on-surface">Cantidad de piezas</span>
+              <input id="input-qty" type="number" value="6" min="1" max="200" class="w-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums font-bold px-3 py-2 rounded border-[2px] border-comic-ink">
+            </label>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="file-csv" type="file" accept=".csv,text/csv" hidden>
+              <button type="button" id="btn-csv-upload" class="inline-flex items-center gap-2 bg-light-surface-container text-light-on-surface font-label text-label-lg px-4 py-2 rounded border-[2px] border-comic-ink comic-btn-shadow hover:bg-comic-yellow">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+                <span id="csv-btn-label">Subir lista CSV de nombres distintos</span>
+              </button>
+              <button type="button" id="btn-csv-clear" hidden class="px-2.5 py-2 bg-light-error-container text-light-on-error-container border-[2px] border-comic-ink rounded font-body text-label-sm uppercase">
+                Quitar CSV
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3. COLUMNA DERECHA STICKY (5/12) -->
+      <aside id="preview-aside" class="lg:col-span-5 lg:sticky lg:top-[84px] lg:max-h-[calc(100vh-96px)] lg:overflow-y-auto lg:pr-1 flex flex-col gap-4">
+
+        <!-- VISTA PREVIA DE AMBAS CARAS -->
+        <section aria-label="Vista previa dual" class="bg-light-surface-container-lowest border-[3px] border-comic-ink rounded-lg comic-panel-shadow p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-headline text-headline-md uppercase text-light-on-surface">VISTA PREVIA DE AMBAS CARAS</h2>
+            <span id="qr-validation-badge" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-success-container text-on-success-container border-[2px] border-comic-ink rounded-full font-body text-label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+              <span id="qr-validation-text">QR apto para boquilla 0.4 mm</span>
+            </span>
+          </div>
+
+          <!-- Render REAL generado por Python (se muestra al generar el .3MF) -->
+          <div id="real-preview-box" hidden class="mb-2">
+            <div class="border-[2px] border-comic-ink rounded overflow-hidden bg-white">
+              <img id="real-preview-img" src="" alt="Vista previa real 3D de ambas caras" class="w-full h-auto block">
+            </div>
+            <div class="flex justify-between items-center mt-2">
+              <span class="font-body text-label-sm text-success font-bold">✓ Render real del archivo .3MF generado</span>
+              <button type="button" id="btn-toggle-live-svg" class="font-body text-label-sm underline text-light-primary">Ver esquema interactivo</button>
+            </div>
+          </div>
+
+          <!-- Esquema interactivo en vivo (antes de generar) -->
+          <div id="live-svg-box" class="grid grid-cols-2 gap-3">
+            <div class="bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2.5 flex flex-col items-center gap-2">
+              <div class="font-body text-label-sm uppercase text-light-on-surface text-center">CARA SUPERIOR (En cama)</div>
+              <div class="w-full aspect-[4/3] benday-blue border-[2px] border-comic-ink rounded flex items-center justify-center p-2">
+                <svg id="preview-top-svg" viewBox="0 0 180 120" class="w-full h-full drop-shadow-[2px_2px_0px_#111827]"></svg>
+              </div>
+            </div>
+            <div class="bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2.5 flex flex-col items-center gap-2">
+              <div class="font-body text-label-sm uppercase text-light-on-surface text-center">CARA INFERIOR PEI (En tu mano)</div>
+              <div class="w-full aspect-[4/3] benday-yellow border-[2px] border-comic-ink rounded flex items-center justify-center p-2">
+                <svg id="preview-pei-svg" viewBox="0 0 180 120" class="w-full h-full drop-shadow-[2px_2px_0px_#111827]"></svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BARRA ESTRICTA DE 4 FILAMENTOS AMS -->
+        <section aria-label="Ranuras AMS de 4 colores" class="bg-light-surface-container-lowest border-[3px] border-comic-ink rounded-lg comic-panel-shadow p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-headline text-headline-md uppercase text-light-on-surface">RANURAS AMS — MÁX. 4 COLORES</h2>
+            <button type="button" id="btn-palette-mode" aria-pressed="false" class="px-2.5 py-0.5 bg-light-surface-container text-on-comic-yellow border-[2px] border-comic-ink rounded-sm font-body text-label-sm uppercase">
+              Auto-detectar de imagen
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="ams-spools">
+            <div class="spool-card bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2 flex flex-col gap-1.5" data-slot="1">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-sm uppercase">1. Base</span>
+                <input type="color" value="#24160E" data-spool="1" class="spool-color w-6 h-6 p-0 border-[2px] border-comic-ink rounded cursor-pointer">
+              </div>
+              <input type="text" value="#24160E" data-spool-hex="1" class="spool-hex w-full bg-light-surface-container-lowest font-mono text-mono-sm px-1.5 py-1 border-[2px] border-comic-ink rounded uppercase">
+              <button type="button" data-lock="1" aria-pressed="true" class="spool-lock-btn w-full py-1 bg-comic-yellow text-on-comic-yellow border-[2px] border-comic-ink rounded-sm font-body text-label-sm uppercase">Fijado</button>
+            </div>
+            <div class="spool-card bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2 flex flex-col gap-1.5" data-slot="2">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-sm uppercase">2. Claro</span>
+                <input type="color" value="#EED2A2" data-spool="2" class="spool-color w-6 h-6 p-0 border-[2px] border-comic-ink rounded cursor-pointer">
+              </div>
+              <input type="text" value="#EED2A2" data-spool-hex="2" class="spool-hex w-full bg-light-surface-container-lowest font-mono text-mono-sm px-1.5 py-1 border-[2px] border-comic-ink rounded uppercase">
+              <button type="button" data-lock="2" aria-pressed="true" class="spool-lock-btn w-full py-1 bg-comic-yellow text-on-comic-yellow border-[2px] border-comic-ink rounded-sm font-body text-label-sm uppercase">Fijado</button>
+            </div>
+            <div class="spool-card bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2 flex flex-col gap-1.5" data-slot="3">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-sm uppercase">3. Acento</span>
+                <input type="color" value="#B93726" data-spool="3" class="spool-color w-6 h-6 p-0 border-[2px] border-comic-ink rounded cursor-pointer">
+              </div>
+              <input type="text" value="#B93726" data-spool-hex="3" class="spool-hex w-full bg-light-surface-container-lowest font-mono text-mono-sm px-1.5 py-1 border-[2px] border-comic-ink rounded uppercase">
+              <button type="button" data-lock="3" aria-pressed="true" class="spool-lock-btn w-full py-1 bg-comic-yellow text-on-comic-yellow border-[2px] border-comic-ink rounded-sm font-body text-label-sm uppercase">Fijado</button>
+            </div>
+            <div class="spool-card bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2 flex flex-col gap-1.5" data-slot="4">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-sm uppercase">4. Extra</span>
+                <input type="color" value="#5C9478" data-spool="4" class="spool-color w-6 h-6 p-0 border-[2px] border-comic-ink rounded cursor-pointer">
+              </div>
+              <input type="text" value="#5C9478" data-spool-hex="4" class="spool-hex w-full bg-light-surface-container-lowest font-mono text-mono-sm px-1.5 py-1 border-[2px] border-comic-ink rounded uppercase">
+              <button type="button" data-lock="4" aria-pressed="true" class="spool-lock-btn w-full py-1 bg-comic-yellow text-on-comic-yellow border-[2px] border-comic-ink rounded-sm font-body text-label-sm uppercase">Fijado</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESUMEN DE LOTE Y PRECIOS -->
+        <section aria-label="Resumen de lote y precios" class="bg-light-surface-container-lowest border-[3px] border-comic-ink rounded-lg comic-panel-shadow p-4">
+          <h2 class="font-headline text-headline-md uppercase text-light-on-surface mb-2.5">RESUMEN DE LOTE Y PRECIOS SUGERIDOS</h2>
+          <div class="grid grid-cols-4 gap-2 mb-3 text-center">
+            <div class="bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2">
+              <div class="font-mono text-mono-md font-bold tabular-nums text-light-primary" id="stat-per-bed">6 pzs</div>
+              <div class="font-body text-label-sm text-light-on-surface-variant">Por cama</div>
+            </div>
+            <div class="bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2">
+              <div class="font-mono text-mono-md font-bold tabular-nums text-light-on-surface" id="stat-grams">12.0 g</div>
+              <div class="font-body text-label-sm text-light-on-surface-variant">Por unidad</div>
+            </div>
+            <div class="bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2">
+              <div class="font-mono text-mono-md font-bold tabular-nums text-light-on-surface" id="stat-time">2h 15m</div>
+              <div class="font-body text-label-sm text-light-on-surface-variant">Por cama</div>
+            </div>
+            <div class="bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2">
+              <div class="font-mono text-mono-md font-bold tabular-nums text-light-on-surface" id="stat-supplies">6 + 6</div>
+              <div class="font-body text-label-sm text-light-on-surface-variant" id="stat-supplies-label">Aros / NFC</div>
+            </div>
+          </div>
+          <div id="prices-grid" class="grid grid-cols-4 gap-2 items-stretch">
+            <div id="card-price-cost" class="bg-light-surface-container border-[2px] border-comic-ink rounded p-2 flex flex-col justify-center">
+              <div class="font-body text-label-sm text-light-on-surface-variant uppercase">Costo real</div>
+              <div class="font-mono text-mono-md font-bold tabular-nums text-light-on-surface" id="price-cost">$15.20</div>
+            </div>
+            <div class="bg-comic-yellow text-on-comic-yellow border-[2px] border-comic-ink rounded p-2 flex flex-col justify-center">
+              <div class="font-body text-label-sm uppercase">Menudeo</div>
+              <div class="font-headline text-headline-md tabular-nums leading-none" id="price-retail">$64</div>
+            </div>
+            <div class="bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2 flex flex-col justify-center">
+              <div class="font-body text-label-sm text-light-on-surface-variant uppercase">Docena</div>
+              <div class="font-headline text-headline-md tabular-nums leading-none" id="price-dozen">$46</div>
+            </div>
+            <div class="bg-light-surface-container-low border-[2px] border-comic-ink rounded p-2 flex flex-col justify-center">
+              <div class="font-body text-label-sm text-light-on-surface-variant uppercase">Mayoreo</div>
+              <div class="font-headline text-headline-md tabular-nums leading-none" id="price-bulk">$34</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOTONES DE ACCIÓN PRINCIPAL -->
+        <div class="flex flex-col gap-2.5">
+          <button id="btn-generate-3mf" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-light-secondary text-light-on-secondary font-headline text-headline-md uppercase tracking-wide px-5 py-3.5 rounded-lg border-[3px] border-comic-ink comic-panel-shadow hover:bg-light-secondary-container active:translate-x-[2px] active:translate-y-[2px]">
+            <span id="gen-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">bolt</span>
+            <span id="gen-label">¡GENERAR .3MF CON COLORES PREDEFINIDOS!</span>
+          </button>
+
+          <div class="flex flex-wrap gap-2.5">
+            <a id="btn-download-unit" href="#" hidden class="flex-1 min-w-fit inline-flex items-center justify-center gap-1.5 bg-comic-yellow text-on-comic-yellow font-body text-body-md font-bold px-3 py-2.5 rounded border-[3px] border-comic-ink comic-btn-shadow hover:bg-warning-container whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Pieza (.3MF Color)</span>
+            </a>
+            <a id="btn-download-glb" href="#" hidden class="flex-1 min-w-fit inline-flex items-center justify-center gap-1.5 bg-light-surface-container-lowest text-light-on-surface font-body text-body-md font-bold px-3 py-2.5 rounded border-[3px] border-comic-ink comic-btn-shadow hover:bg-light-surface-container whitespace-nowrap" title="Ábrelo en el Visor 3D de Windows o celular para verlo rotar en 3D a todo color">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">3d_rotation</span>
+              <span>Visor 3D (.GLB Color)</span>
+            </a>
+            <button id="btn-download-bed" type="button" class="flex-1 min-w-fit inline-flex items-center justify-center gap-1.5 bg-light-primary text-light-on-primary font-body text-body-md font-bold px-3 py-2.5 rounded border-[3px] border-comic-ink comic-btn-shadow hover:bg-light-primary-container whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Descargar Cama Completa (.3MF)</span>
+            </button>
+            <button id="btn-copy-wa" type="button" class="flex-1 min-w-fit inline-flex items-center justify-center gap-1.5 bg-success text-on-success font-body text-body-md font-bold px-3 py-2.5 rounded border-[3px] border-comic-ink comic-btn-shadow hover:opacity-95 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+              <span>Copiar Cotización WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MODAL: HISTORIAL DE PEDIDOS REALES -->
+  <div id="modal-history" hidden role="dialog" aria-modal="true" aria-label="Historial de pedidos" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface border-[4px] border-comic-ink rounded-lg comic-panel-shadow max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="bg-light-primary text-light-on-primary border-b-[3px] border-comic-ink px-5 py-3 flex items-center justify-between">
+        <h3 class="font-headline text-headline-md uppercase">HISTORIAL REAL DE PEDIDOS EN TALLER</h3>
+        <button type="button" data-close-modal="modal-history" class="px-2.5 py-0.5 bg-comic-yellow text-on-comic-yellow border-[2px] border-comic-ink rounded font-label text-label-lg">CERRAR ✕</button>
+      </div>
+      <div id="history-list" class="p-4 overflow-y-auto flex flex-col gap-3">
+        <div class="font-body text-body-md">Cargando pedidos...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIGURAR COSTOS REALES -->
+  <div id="modal-costs" hidden role="dialog" aria-modal="true" aria-label="Configurar costos del taller" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface border-[4px] border-comic-ink rounded-lg comic-panel-shadow max-w-xl w-full overflow-hidden">
+      <div class="bg-comic-yellow text-on-comic-yellow border-b-[3px] border-comic-ink px-5 py-3 flex items-center justify-between">
+        <h3 class="font-headline text-headline-md uppercase">CONFIGURAR COSTOS Y MÁRGENES DEL TALLER</h3>
+        <button type="button" data-close-modal="modal-costs" class="px-2.5 py-0.5 bg-white text-comic-ink border-[2px] border-comic-ink rounded font-label text-label-lg">CERRAR ✕</button>
+      </div>
+      <form id="form-costs" class="p-5 grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1"><span class="font-body text-label-sm uppercase">Moneda</span><input name="moneda" type="text" class="px-3 py-1.5 border-[2px] border-comic-ink rounded font-mono"></label>
+        <label class="flex flex-col gap-1"><span class="font-body text-label-sm uppercase">Filamento ($ / kg)</span><input name="filamento_kg" type="number" step="1" class="px-3 py-1.5 border-[2px] border-comic-ink rounded font-mono"></label>
+        <label class="flex flex-col gap-1"><span class="font-body text-label-sm uppercase">Electricidad ($ / hora)</span><input name="electricidad_hora" type="number" step="0.1" class="px-3 py-1.5 border-[2px] border-comic-ink rounded font-mono"></label>
+        <label class="flex flex-col gap-1"><span class="font-body text-label-sm uppercase">Desgaste máquina ($ / h)</span><input name="desgaste_hora" type="number" step="0.1" class="px-3 py-1.5 border-[2px] border-comic-ink rounded font-mono"></label>
+        <label class="flex flex-col gap-1"><span class="font-body text-label-sm uppercase">Argolla llavero ($ / ud)</span><input name="argolla_unidad" type="number" step="0.1" class="px-3 py-1.5 border-[2px] border-comic-ink rounded font-mono"></label>
+        <label class="flex flex-col gap-1"><span class="font-body text-label-sm uppercase">Imán neodimio ($ / ud)</span><input name="iman_unidad" type="number" step="0.1" class="px-3 py-1.5 border-[2px] border-comic-ink rounded font-mono"></label>
+        <label class="flex flex-col gap-1"><span class="font-body text-label-sm uppercase">Sticker NFC ($ / ud)</span><input name="nfc_unidad" type="number" step="0.1" class="px-3 py-1.5 border-[2px] border-comic-ink rounded font-mono"></label>
+        <label class="flex flex-col gap-1"><span class="font-body text-label-sm uppercase">Multiplicador Menudeo</span><input name="mult_menudeo" type="number" step="0.1" class="px-3 py-1.5 border-[2px] border-comic-ink rounded font-mono"></label>
+        <label class="flex flex-col gap-1"><span class="font-body text-label-sm uppercase">Multiplicador Docena</span><input name="mult_docena" type="number" step="0.1" class="px-3 py-1.5 border-[2px] border-comic-ink rounded font-mono"></label>
+        <label class="flex flex-col gap-1"><span class="font-body text-label-sm uppercase">Multiplicador Mayoreo</span><input name="mult_mayoreo" type="number" step="0.1" class="px-3 py-1.5 border-[2px] border-comic-ink rounded font-mono"></label>
+        <div class="col-span-2 pt-2 flex justify-end gap-2">
+          <button type="submit" class="px-5 py-2 bg-light-primary text-light-on-primary border-[3px] border-comic-ink rounded font-headline text-headline-md uppercase comic-btn-shadow">Guardar Costos</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-banner" hidden role="status" class="fixed bottom-5 right-5 z-50 bg-comic-yellow text-on-comic-yellow border-[3px] border-comic-ink comic-card-shadow rounded px-4 py-2.5 font-title text-title-md flex items-center gap-2 max-w-md">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+    <span id="toast-text">Listo</span>
+  </div>
+
+  <!-- MODAL DE ACCESO POR PIN (SOLO ACTIVO EN NUBE O SI HAY PINS CONFIGURADOS) -->
+  <div id="pin-gate-modal" hidden role="dialog" aria-modal="true" aria-label="Acceso de equipo con PIN" class="fixed inset-0 z-[60] bg-comic-ink/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-light-surface border-[4px] border-comic-ink rounded-lg comic-panel-shadow max-w-sm w-full overflow-hidden">
+      <div class="bg-light-primary text-light-on-primary border-b-[3px] border-comic-ink px-5 py-4 text-center">
+        <div class="w-12 h-12 mx-auto mb-2 bg-comic-yellow text-on-comic-yellow border-[3px] border-comic-ink rounded flex items-center justify-center comic-btn-shadow">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">lock</span>
+        </div>
+        <h2 class="font-headline text-headline-lg uppercase leading-none">ESTUDIO 3D</h2>
+        <p class="font-body text-body-sm text-light-on-primary-container mt-1">Acceso privado para socios y taller</p>
+      </div>
+      <form id="form-pin-login" class="p-5 flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-sm uppercase text-light-on-surface">Ingresa tu PIN de acceso</span>
+          <input id="input-pin-login" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" required class="w-full text-center tracking-[0.4em] bg-white text-light-on-surface font-mono text-2xl font-bold px-4 py-3 rounded border-[3px] border-comic-ink focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </label>
+        <div id="pin-login-error" hidden class="px-3 py-2 bg-light-error-container text-light-on-error-container border-[2px] border-comic-ink rounded font-body text-body-sm font-bold text-center"></div>
+        <button type="submit" class="w-full py-3 bg-comic-yellow text-on-comic-yellow border-[3px] border-comic-ink rounded-lg font-headline text-headline-md uppercase comic-btn-shadow hover:bg-warning-container">
+          ¡ENTRAR AL TALLER!
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BARRA INFERIOR FIJA SOLO PARA CELULAR / TABLET (< 1024px) -->
+  <nav id="mobile-action-bar" aria-label="Acciones rápidas móviles" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t-[4px] border-comic-ink px-3 py-2.5 flex items-center gap-2 shadow-[0_-4px_0_#111827]">
+    <button type="button" id="btn-mobile-preview" class="px-3 py-2.5 bg-comic-yellow text-on-comic-yellow border-[2px] border-comic-ink rounded font-label text-label-lg comic-btn-shadow shrink-0 inline-flex items-center gap-1">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+      <span>Vista/Precio</span>
+    </button>
+    <button type="button" id="btn-mobile-generate" class="flex-1 py-2.5 bg-light-secondary text-light-on-secondary border-[3px] border-comic-ink rounded font-headline text-headline-md uppercase comic-btn-shadow inline-flex items-center justify-center gap-1.5">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+      <span>¡GENERAR .3MF!</span>
+    </button>
+  </nav>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

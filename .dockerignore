@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+.git/
+pedidos/
+legacy_cad/
+app_web/
+fabrica_masa/
+motores/
+negocio/
+tests/
+*.lnk
+*.bat
+*.zip
+*.md

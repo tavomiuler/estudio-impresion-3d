@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Pedidos locales, respaldos viejos y secretos locales
+pedidos/
+legacy_cad/
+*.lnk
+*.zip
+.env
+config/accesos.json

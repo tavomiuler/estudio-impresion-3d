@@ -1,0 +1,17 @@
+# Blueprint de despliegue $0 (sin tarjeta de crédito) en Render.com
+services:
+  - type: web
+    name: estudio-impresion-3d
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/salud
+    envVars:
+      - key: ESTUDIO_MODO_NUBE
+        value: "1"
+      - key: ESTUDIO_PIN_ADMIN
+        sync: false
+      - key: ESTUDIO_PIN_SOCIO
+        sync: false
+      - key: ESTUDIO_SECRET
+        generateValue: true

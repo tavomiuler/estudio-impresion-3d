@@ -1,0 +1,10 @@
+# Dependencias mínimas de producción 2.5D para Render Gratis (512 MB RAM / Linux)
+# CERO build123d/OCP, CERO matplotlib -> arranque ~89 MB RAM, pico ~205 MB RAM
+numpy>=2.2.0,<3.0
+opencv-python-headless>=4.11.0
+pillow>=11.0.0
+shapely>=2.1.0
+trimesh>=4.6.0
+manifold3d>=3.0.0
+mapbox-earcut>=1.0.3
+qrcode>=8.0
